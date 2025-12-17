@@ -21,6 +21,7 @@ import { SetCustomerAvailableCreditController } from '@customer/infrastructure/c
 import { GetCustomerByIdController } from '@customer/infrastructure/controllers/http/queries/get-customer-by-id/get-customer-by-id.controller';
 import { GetCustomerByEmailController } from '@customer/infrastructure/controllers/http/queries/get-customer-by-email/get-customer-by-email.controller';
 import { ListAllCustomersController } from '@customer/infrastructure/controllers/http/queries/list-all-customers/list-all-customers.controller';
+import { ListCustomersByAvailableCreditController } from '@customer/infrastructure/controllers/http/queries/list-customers-by-available-credit/list-customers-by-available-credit.controller';
 
 // Use Cases - Commands
 import { CreateCustomerUseCase } from '@customer/application/use-cases/commands/create-customer/create-customer.use-case';
@@ -34,6 +35,7 @@ import { SetCustomerAvailableCreditUseCase } from '@customer/application/use-cas
 import { GetCustomerByIdUseCase } from '@customer/application/use-cases/queries/get-customer-by-id/get-customer-by-id.use-case';
 import { GetCustomerByEmailUseCase } from '@customer/application/use-cases/queries/get-customer-by-email/get-customer-by-email.use-case';
 import { ListAllCustomersUseCase } from '@customer/application/use-cases/queries/list-all-customers/list-all-customers.use-case';
+import { ListCustomersByAvailableCreditUseCase } from '@customer/application/use-cases/queries/list-customers-by-available-credit/list-customers-by-available-credit.use-case';
 
 // Event Handlers
 import { CustomerCreatedEventHandler } from '@customer/infrastructure/event-handlers/customer-created.event-handler';
@@ -51,7 +53,12 @@ const commandHandlers = [
   SetCustomerAvailableCreditUseCase,
 ];
 
-const queryHandlers = [GetCustomerByIdUseCase, GetCustomerByEmailUseCase, ListAllCustomersUseCase];
+const queryHandlers = [
+  GetCustomerByIdUseCase,
+  GetCustomerByEmailUseCase,
+  ListAllCustomersUseCase,
+  ListCustomersByAvailableCreditUseCase,
+];
 
 const eventHandlers = [
   CustomerCreatedEventHandler,
@@ -71,6 +78,7 @@ const controllers = [
   SetCustomerAvailableCreditController,
   // Queries (specific routes must come before parameterized routes)
   GetCustomerByEmailController,
+  ListCustomersByAvailableCreditController,
   ListAllCustomersController,
   GetCustomerByIdController,
 ];

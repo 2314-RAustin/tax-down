@@ -11,4 +11,8 @@ export interface ICustomerRepositoryContract {
   getOneById(id: string, includeArchived?: boolean): Promise<Customer | null>;
   getOneByEmail(email: string, includeArchived?: boolean): Promise<Customer | null>;
   listAll(includeArchived?: boolean): Promise<ListCustomerModel>;
+  listAllOrderedByAvailableCredit(
+    includeArchived?: boolean,
+    order?: 'ASC' | 'DESC',
+  ): Promise<ListCustomerModel>;
 }

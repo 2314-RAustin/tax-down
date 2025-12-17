@@ -103,6 +103,23 @@ export class CustomerRepositoryTypeOrm implements ICustomerRepositoryContract {
     });
   }
 
+  async listAllOrderedByAvailableCredit(
+    includeArchived: boolean = false,
+    order: 'ASC' | 'DESC' = 'DESC',
+  ): Promise<ListCustomerModel> {
+    const entities = await this.repository.find({
+      withDeleted: includeArchived,
+      order: { availableCredit: order },
+    });
+
+    const primitives = entities.map((entity) => this.toPrimitives(entity));
+
+    return ListCustomerModel.fromPrimitives({
+      items: primitives,
+      total: primitives.length,
+    });
+  }
+
   private toEntity(primitives: ICustomerPrimitiveSchema): CustomerEntityTypeORM {
     const entity = new CustomerEntityTypeORM();
     entity.uuid = primitives.id;
