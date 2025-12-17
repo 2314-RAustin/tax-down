@@ -49,4 +49,18 @@ export class CustomerEntityTypeORM extends TypeormBaseEntity {
     comment: 'Format: +[country] [area] [local] [ext. extension]',
   })
   phoneNumber: string;
+
+  @Column({
+    name: 'available_credit',
+    type: 'numeric',
+    precision: 15,
+    scale: 2,
+    default: 0,
+    comment: 'Available credit for the customer',
+    transformer: {
+      to: (value: number) => value,
+      from: (value: string | null) => (value == null ? 0 : Number(value)),
+    },
+  })
+  availableCredit: number;
 }

@@ -15,7 +15,7 @@ export class ArchiveCustomerUseCase implements ICommandHandler<ArchiveCustomerCo
   ) {}
 
   async execute(command: ArchiveCustomerCommand): Promise<ICustomerPrimitiveSchema> {
-    const existingCustomer = await this.repository.getOneById(command.id);
+     const existingCustomer = await this.repository.getOneById(command.id, true);
 
     const archivedCustomer = Customer.archive(existingCustomer);
 

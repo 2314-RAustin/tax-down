@@ -29,10 +29,9 @@ export class CustomerRepositoryTypeOrm implements ICustomerRepositoryContract {
       if (primitives.lastName) existingEntity.lastName = primitives.lastName;
       if (primitives.email) existingEntity.email = primitives.email;
       if (primitives.phoneNumber) existingEntity.phoneNumber = primitives.phoneNumber;
-      if (typeof primitives.archivedAt !== 'undefined')
-        existingEntity.archivedAt = primitives.archivedAt as Date | null;
-      if (typeof primitives.updatedAt !== 'undefined')
-        existingEntity.updatedAt = primitives.updatedAt as Date;
+      if (primitives.availableCredit) existingEntity.availableCredit = primitives.availableCredit;
+       existingEntity.archivedAt = primitives.archivedAt || null;
+      if (primitives.updatedAt) existingEntity.updatedAt = primitives.updatedAt;
       entity = existingEntity;
     } else {
       entity = this.toEntity(primitives);
@@ -111,6 +110,7 @@ export class CustomerRepositoryTypeOrm implements ICustomerRepositoryContract {
     entity.lastName = primitives.lastName;
     entity.email = primitives.email;
     entity.phoneNumber = primitives.phoneNumber;
+    entity.availableCredit = primitives.availableCredit;
 
     return entity;
   }
@@ -122,6 +122,7 @@ export class CustomerRepositoryTypeOrm implements ICustomerRepositoryContract {
       lastName: entity.lastName,
       email: entity.email,
       phoneNumber: entity.phoneNumber,
+      availableCredit: entity.availableCredit || 0,
       createdAt: entity.createdAt,
       updatedAt: entity.updatedAt,
       archivedAt: entity.archivedAt,

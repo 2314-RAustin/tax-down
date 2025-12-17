@@ -15,7 +15,7 @@ export class UpdateCustomerUseCase implements ICommandHandler<UpdateCustomerComm
   ) {}
 
   async execute(command: UpdateCustomerCommand): Promise<ICustomerPrimitiveSchema> {
-    const existingCustomer = await this.repository.getOneById(command.id);
+     const existingCustomer = await this.repository.getOneById(command.id, true);
 
     const updatedCustomer = Customer.update(existingCustomer, {
       id: command.id,

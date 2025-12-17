@@ -76,7 +76,7 @@ describe('[E2E] Get Customer By ID - Success Cases', () => {
           await request(httpServer).patch(`/api/v1/customers/${id}/archive`).expect(HttpStatus.OK);
 
           const response = await request(httpServer)
-            .get(`/api/v1/customers/${id}`)
+            .get(`/api/v1/customers/${id}?includeArchived=true`)
             .expect(HttpStatus.OK);
 
           expect(response.body.success).toBe(true);

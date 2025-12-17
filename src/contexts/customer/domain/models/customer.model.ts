@@ -10,6 +10,7 @@ import { Name } from '@customer/domain/value-objects/customer-name.vo';
 import { LastName } from '@customer/domain/value-objects/customer-last-name.vo';
 import { Email } from '@customer/domain/value-objects/customer-email.vo';
 import { PhoneNumber } from '@customer/domain/value-objects/customer-phone-number.vo';
+import { AvailableCredit } from '@customer/domain/value-objects/customer-available-credit.vo';
 import { CustomerCreatedEvent } from '@customer/domain/events/customer-created.event';
 import { CustomerUpdatedEvent } from '@customer/domain/events/customer-updated.event';
 import { CustomerArchivedEvent } from '@customer/domain/events/customer-archived.event';
@@ -19,6 +20,7 @@ import UpdatedAt from '@common/domain/value-object/compounds/updated-at.vo';
 import CreatedAt from '@common/domain/value-object/compounds/created-at.vo';
 import ArchivedAt from '@common/domain/value-object/compounds/archived-at.vo';
 import ResourceNotFoundDomainException from '@common/domain/exceptions/resource-not-found.exception';
+import { CustomerCreditModifiedEvent } from '../events/customer-credit-modified.event';
 
 export class Customer extends AggregateRoot {
   private readonly _entityRoot: ICustomerVOSchema;
@@ -61,12 +63,17 @@ export class Customer extends AggregateRoot {
     return this._entityRoot.archivedAt;
   }
 
+  get availableCredit(): AvailableCredit {
+    return this._entityRoot.availableCredit;
+  }
+
   private hydrate(vos: ICustomerVOSchema): this {
     this._entityRoot.id = vos.id;
     this._entityRoot.names = vos.names;
     this._entityRoot.lastName = vos.lastName;
     this._entityRoot.email = vos.email;
     this._entityRoot.phoneNumber = vos.phoneNumber;
+    this._entityRoot.availableCredit = vos.availableCredit;
 
     if (vos.createdAt) {
       this._entityRoot.createdAt = vos.createdAt;
@@ -90,6 +97,7 @@ export class Customer extends AggregateRoot {
       lastName: new LastName(primitives.lastName),
       email: new Email(primitives.email),
       phoneNumber: new PhoneNumber(primitives.phoneNumber),
+      availableCredit: new AvailableCredit(primitives.availableCredit),
       createdAt: new CreatedAt(primitives.createdAt),
       updatedAt: new UpdatedAt(primitives.updatedAt),
       archivedAt: primitives.archivedAt ? new ArchivedAt(primitives.archivedAt) : null,
@@ -103,6 +111,7 @@ export class Customer extends AggregateRoot {
       lastName: this._entityRoot.lastName._value,
       email: this._entityRoot.email._value,
       phoneNumber: this._entityRoot.phoneNumber._value,
+      availableCredit: this._entityRoot.availableCredit._value,
       createdAt: this._entityRoot.createdAt?._value,
       updatedAt: this._entityRoot.updatedAt?._value,
       archivedAt: this._entityRoot.archivedAt?._value ?? null,
@@ -122,6 +131,7 @@ export class Customer extends AggregateRoot {
       lastName: primitives.lastName,
       email: primitives.email,
       phoneNumber: primitives.phoneNumber,
+      availableCredit: 0,
       createdAt: now,
       updatedAt: now,
       archivedAt: null,
@@ -246,5 +256,29 @@ export class Customer extends AggregateRoot {
 
   public isActive(): boolean {
     return !this.isArchived();
+  }
+
+  public static setAvailableCredit(customer?: Customer | null, credit?: number): Customer {
+    if (!customer) {
+      throw new ResourceNotFoundDomainException('Customer not found for setting available credit.');
+    }
+
+    if (credit === undefined || credit === null) {
+      throw new InvalidOperationDomainException('Credit value must be provided.');
+    }
+
+    const previousCredit = customer._entityRoot.availableCredit._value;
+    customer._entityRoot.availableCredit = new AvailableCredit(credit);
+    customer._entityRoot.updatedAt = new UpdatedAt(new Date());
+
+    customer.apply(
+      new CustomerCreditModifiedEvent({
+        customerId: customer.id._value,
+        previousCredit: previousCredit,
+        newCredit: credit,
+      }),
+    );
+
+    return customer;
   }
 }

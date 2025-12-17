@@ -15,6 +15,7 @@ import { UpdateCustomerController } from '@customer/infrastructure/controllers/h
 import { ArchiveCustomerController } from '@customer/infrastructure/controllers/http/commands/archive-customer/archive-customer.controller';
 import { UnarchiveCustomerController } from '@customer/infrastructure/controllers/http/commands/unarchive-customer/unarchive-customer.controller';
 import { DestroyCustomerController } from '@customer/infrastructure/controllers/http/commands/destroy-customer/destroy-customer.controller';
+import { SetCustomerAvailableCreditController } from '@customer/infrastructure/controllers/http/commands/set-available-credit/set-customer-available-credit.controller';
 
 // Controllers - Queries
 import { GetCustomerByIdController } from '@customer/infrastructure/controllers/http/queries/get-customer-by-id/get-customer-by-id.controller';
@@ -27,6 +28,7 @@ import { UpdateCustomerUseCase } from '@customer/application/use-cases/commands/
 import { ArchiveCustomerUseCase } from '@customer/application/use-cases/commands/archive-customer/archive-customer.use-case';
 import { UnarchiveCustomerUseCase } from '@customer/application/use-cases/commands/unarchive-customer/unarchive-customer.use-case';
 import { DestroyCustomerUseCase } from '@customer/application/use-cases/commands/destroy-customer/destroy-customer.use-case';
+import { SetCustomerAvailableCreditUseCase } from '@customer/application/use-cases/commands/set-available-credit/set-customer-available-credit.use-case';
 
 // Use Cases - Queries
 import { GetCustomerByIdUseCase } from '@customer/application/use-cases/queries/get-customer-by-id/get-customer-by-id.use-case';
@@ -46,6 +48,7 @@ const commandHandlers = [
   ArchiveCustomerUseCase,
   UnarchiveCustomerUseCase,
   DestroyCustomerUseCase,
+  SetCustomerAvailableCreditUseCase,
 ];
 
 const queryHandlers = [GetCustomerByIdUseCase, GetCustomerByEmailUseCase, ListAllCustomersUseCase];
@@ -65,6 +68,7 @@ const controllers = [
   ArchiveCustomerController,
   UnarchiveCustomerController,
   DestroyCustomerController,
+  SetCustomerAvailableCreditController,
   // Queries (specific routes must come before parameterized routes)
   GetCustomerByEmailController,
   ListAllCustomersController,

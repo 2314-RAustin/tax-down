@@ -6,6 +6,7 @@ import { PhoneNumber } from '@customer/domain/value-objects/customer-phone-numbe
 import CreatedAt from '@common/domain/value-object/compounds/created-at.vo';
 import UpdatedAt from '@common/domain/value-object/compounds/updated-at.vo';
 import ArchivedAt from '@common/domain/value-object/compounds/archived-at.vo';
+import { AvailableCredit } from '@customer/domain/value-objects/customer-available-credit.vo';
 
 export interface ICustomerVOSchema {
   id: Id;
@@ -13,6 +14,7 @@ export interface ICustomerVOSchema {
   lastName: LastName;
   email: Email;
   phoneNumber: PhoneNumber;
+  availableCredit: AvailableCredit;
   createdAt: CreatedAt;
   updatedAt: UpdatedAt;
   archivedAt?: ArchivedAt | null;

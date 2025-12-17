@@ -14,7 +14,7 @@ export class UnarchiveCustomerUseCase implements ICommandHandler<UnarchiveCustom
   ) {}
 
   async execute(command: UnarchiveCustomerCommand): Promise<ICustomerPrimitiveSchema> {
-    const existingCustomer = await this.repository.getOneById(command.id);
+    const existingCustomer = await this.repository.getOneById(command.id, true);
 
     const unarchivedCustomer = Customer.unarchive(existingCustomer);
 

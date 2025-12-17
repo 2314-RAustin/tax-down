@@ -4,6 +4,7 @@ export interface ICustomerPrimitiveSchema {
   lastName: string;
   email: string;
   phoneNumber: string;
+  availableCredit: number;
   createdAt: Date;
   updatedAt: Date;
   archivedAt?: Date | null;
@@ -20,9 +21,10 @@ export interface IPartialCustomerPrimitiveSchema {
   lastName?: string;
   email?: string;
   phoneNumber?: string;
+  availableCredit?: number;
 }
 
 export type ICreateCustomerPrimitiveSchema = Omit<
   ICustomerPrimitiveSchema,
-  'createdAt' | 'updatedAt' | 'archivedAt'
+  'createdAt' | 'updatedAt' | 'archivedAt' | 'availableCredit'
 >;

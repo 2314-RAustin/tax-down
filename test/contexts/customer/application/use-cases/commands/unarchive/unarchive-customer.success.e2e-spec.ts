@@ -41,7 +41,7 @@ describe('[E2E] Unarchive Customer - Success Cases', () => {
             .expect(HttpStatus.OK);
 
           const unarchiveResponse = await request(httpServer)
-            .patch(`/api/v1/customers/${customerId}/unarchive`)
+            .patch(`/api/v1/customers/${customerId}/unarchive?includeArchived=true`)
             .expect(HttpStatus.OK);
 
           expect(unarchiveResponse.body).toMatchObject({
@@ -75,8 +75,8 @@ describe('[E2E] Unarchive Customer - Success Cases', () => {
             .patch(`/api/v1/customers/${customerId}/archive`)
             .expect(HttpStatus.OK);
 
-          await request(httpServer)
-            .patch(`/api/v1/customers/${customerId}/unarchive`)
+            await request(httpServer)
+              .patch(`/api/v1/customers/${customerId}/unarchive?includeArchived=true`)
             .expect(HttpStatus.OK);
 
           const getResponse = await request(httpServer)
@@ -110,14 +110,14 @@ describe('[E2E] Unarchive Customer - Success Cases', () => {
           await request(httpServer).patch(`/api/v1/customers/${id2}/archive`).expect(HttpStatus.OK);
 
           await request(httpServer)
-            .patch(`/api/v1/customers/${id1}/unarchive`)
+            .patch(`/api/v1/customers/${id1}/unarchive?includeArchived=true`)
             .expect(HttpStatus.OK);
 
           const get1 = await request(httpServer)
             .get(`/api/v1/customers/${id1}`)
             .expect(HttpStatus.OK);
           const get2 = await request(httpServer)
-            .get(`/api/v1/customers/${id2}`)
+            .get(`/api/v1/customers/${id2}?includeArchived=true`)
             .expect(HttpStatus.OK);
 
           expect(get1.body.data.archivedAt).toBeNull();
@@ -143,7 +143,7 @@ describe('[E2E] Unarchive Customer - Success Cases', () => {
             .expect(HttpStatus.OK);
 
           const unarchiveResponse = await request(httpServer)
-            .patch(`/api/v1/customers/${customerId}/unarchive`)
+            .patch(`/api/v1/customers/${customerId}/unarchive?includeArchived=true`)
             .expect(HttpStatus.OK);
 
           expect(unarchiveResponse.body.data.archivedAt).toBeNull();

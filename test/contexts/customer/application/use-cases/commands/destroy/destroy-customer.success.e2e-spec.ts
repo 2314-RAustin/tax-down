@@ -37,10 +37,10 @@ describe('[E2E] Destroy Customer - Success Cases', () => {
 
           await request(httpServer).patch(`/api/v1/customers/${id}/archive`).expect(HttpStatus.OK);
 
-          await request(httpServer).delete(`/api/v1/customers/${id}`).expect(HttpStatus.NO_CONTENT);
+          await request(httpServer).delete(`/api/v1/customers/${id}?includeArchived=true`).expect(HttpStatus.NO_CONTENT);
 
           const getResponse = await request(httpServer)
-            .get(`/api/v1/customers/${id}`)
+            .get(`/api/v1/customers/${id}?includeArchived=true`)
             .expect(HttpStatus.NOT_FOUND);
 
           expect(getResponse.body.success).toBe(false);
@@ -79,7 +79,7 @@ describe('[E2E] Destroy Customer - Success Cases', () => {
             .expect(HttpStatus.OK);
 
           await request(httpServer)
-            .delete(`/api/v1/customers/${c2Id}`)
+            .delete(`/api/v1/customers/${c2Id}?includeArchived=true`)
             .expect(HttpStatus.NO_CONTENT);
 
           await request(httpServer).get(`/api/v1/customers/${c1Id}`).expect(HttpStatus.OK);

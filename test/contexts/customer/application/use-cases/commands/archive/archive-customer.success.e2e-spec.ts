@@ -74,7 +74,7 @@ describe('[E2E] Archive Customer - Success Cases', () => {
             .expect(HttpStatus.OK);
 
           const getResponse = await request(httpServer)
-            .get(`/api/v1/customers/${customerId}`)
+            .get(`/api/v1/customers/${customerId}?includeArchived=true`)
             .expect(HttpStatus.OK);
 
           expect(getResponse.body.data.archivedAt).not.toBeNull();
@@ -107,7 +107,7 @@ describe('[E2E] Archive Customer - Success Cases', () => {
             .expect(HttpStatus.OK);
 
           const getCustomer1 = await request(httpServer)
-            .get(`/api/v1/customers/${customer1Id}`)
+            .get(`/api/v1/customers/${customer1Id}?includeArchived=true`)
             .expect(HttpStatus.OK);
 
           const getCustomer2 = await request(httpServer)

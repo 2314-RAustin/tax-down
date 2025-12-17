@@ -75,7 +75,7 @@ describe('[E2E] Get Customer By ID - Error Cases', () => {
 
           await request(httpServer).patch(`/api/v1/customers/${id}/archive`).expect(HttpStatus.OK);
 
-          await request(httpServer).delete(`/api/v1/customers/${id}`).expect(HttpStatus.NO_CONTENT);
+          await request(httpServer).delete(`/api/v1/customers/${id}?includeArchived=true`).expect(HttpStatus.NO_CONTENT);
 
           const response = await request(httpServer)
             .get(`/api/v1/customers/${id}`)

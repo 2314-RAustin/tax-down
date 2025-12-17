@@ -76,7 +76,7 @@ describe('[E2E] Archive Customer - Error Cases', () => {
             .expect(HttpStatus.OK);
 
           const secondArchiveResponse = await request(httpServer)
-            .patch(`/api/v1/customers/${customerId}/archive`)
+            .patch(`/api/v1/customers/${customerId}/archive?includeArchived=true`)
             .expect(HttpStatus.BAD_REQUEST);
 
           expect(secondArchiveResponse.body).toMatchObject({
@@ -109,7 +109,7 @@ describe('[E2E] Archive Customer - Error Cases', () => {
             .expect(HttpStatus.OK);
 
           const updateResponse = await request(httpServer)
-            .patch(`/api/v1/customers/${customerId}`)
+            .patch(`/api/v1/customers/${customerId}?includeArchived=true`)
             .send({ lastName: 'NewLastName' })
             .expect(HttpStatus.BAD_REQUEST);
 

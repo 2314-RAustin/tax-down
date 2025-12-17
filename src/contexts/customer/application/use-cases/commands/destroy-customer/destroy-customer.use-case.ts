@@ -14,7 +14,7 @@ export class DestroyCustomerUseCase implements ICommandHandler<DestroyCustomerCo
   ) {}
 
   async execute(command: DestroyCustomerCommand): Promise<void> {
-    const existingCustomer = await this.repository.getOneById(command.id);
+     const existingCustomer = await this.repository.getOneById(command.id, true);
 
     const destroyedCustomer = Customer.destroy(existingCustomer);
 
