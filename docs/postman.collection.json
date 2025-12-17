@@ -1,0 +1,186 @@
+{
+  "info": {
+    "name": "Tax-Down API",
+    "_postman_id": "7b6e3c72-7aef-4c2d-9a4e-3c3a12f4b12a",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Postman collection to exercise the Customers API.\n\nFull endpoint URLs (production):\n- Create Customer: https://tax-down-production.up.railway.app/api/v1/customers\n- Update Customer: https://tax-down-production.up.railway.app/api/v1/customers/:id\n- Archive Customer: https://tax-down-production.up.railway.app/api/v1/customers/:id/archive\n- Unarchive Customer: https://tax-down-production.up.railway.app/api/v1/customers/:id/unarchive\n- Set Available Credit: https://tax-down-production.up.railway.app/api/v1/customers/:id/available-credit\n- Destroy Customer: https://tax-down-production.up.railway.app/api/v1/customers/:id\n- Get Customer By ID: https://tax-down-production.up.railway.app/api/v1/customers/:id?includeArchived=true|false\n- Get Customer By Email: https://tax-down-production.up.railway.app/api/v1/customers/by-email?email=...&includeArchived=true|false\n- List All Customers: https://tax-down-production.up.railway.app/api/v1/customers?includeArchived=true|false\n- List Customers By Available Credit: https://tax-down-production.up.railway.app/api/v1/customers/by-available-credit?order=asc|desc&includeArchived=true|false\n\nNotes:\n- Query param `includeArchived` defaults to false when omitted.\n- `order` defaults to `desc` on the by-available-credit endpoint.\n- Responses are wrapped by a global envelope: { success, statusCode, timestamp, path, method, data | null, error | null }."
+  },
+  "item": [
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "Create Customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/customers",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "customers"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"names\": [\"Ada\", \"Lovelace\"],\n  \"lastName\": \"García\",\n  \"email\": \"ada@example.com\",\n  \"phoneNumber\": \"+34 600 123 456\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Customer By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/customers/{{customerId}}?includeArchived={{includeArchived}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "customers", "{{customerId}}"],
+              "query": [
+                { "key": "includeArchived", "value": "{{includeArchived}}" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Customer By Email",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/customers/by-email?email={{customerEmail}}&includeArchived={{includeArchived}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "customers", "by-email"],
+              "query": [
+                { "key": "email", "value": "{{customerEmail}}" },
+                { "key": "includeArchived", "value": "{{includeArchived}}" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List All Customers",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/customers?includeArchived={{includeArchived}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "customers"],
+              "query": [
+                { "key": "includeArchived", "value": "{{includeArchived}}" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Customers By Available Credit",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/customers/by-available-credit?order={{order}}&includeArchived={{includeArchived}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "customers", "by-available-credit"],
+              "query": [
+                { "key": "order", "value": "{{order}}" },
+                { "key": "includeArchived", "value": "{{includeArchived}}" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Customer",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/customers/{{customerId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "customers", "{{customerId}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"names\": [\"Grace\", \"Hopper\"],\n  \"lastName\": \"Perez\",\n  \"email\": \"grace@example.com\",\n  \"phoneNumber\": \"+34 655 987 654\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Archive Customer",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/customers/{{customerId}}/archive",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "customers", "{{customerId}}", "archive"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unarchive Customer",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/customers/{{customerId}}/unarchive?includeArchived={{includeArchived}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "customers", "{{customerId}}", "unarchive"],
+              "query": [
+                { "key": "includeArchived", "value": "{{includeArchived}}" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Set Available Credit",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/customers/{{customerId}}/available-credit",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "customers", "{{customerId}}", "available-credit"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"availableCredit\": 1500.75\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Destroy Customer",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/customers/{{customerId}}?includeArchived={{includeArchived}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "customers", "{{customerId}}"],
+              "query": [
+                { "key": "includeArchived", "value": "{{includeArchived}}" }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "https://tax-down-production.up.railway.app" },
+    { "key": "includeArchived", "value": "false" },
+    { "key": "order", "value": "desc" },
+    { "key": "customerId", "value": "" },
+    { "key": "customerEmail", "value": "user@example.com" }
+  ]
+}
