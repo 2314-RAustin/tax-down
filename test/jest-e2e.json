@@ -5,5 +5,14 @@
   "testRegex": ".e2e-spec.ts$",
   "transform": {
     "^.+\\.(t|j)s$": "ts-jest"
-  }
+  },
+  "moduleNameMapper": {
+    "^@core/(.*)$": "<rootDir>/../src/core/$1",
+    "^@core$": "<rootDir>/../src/core",
+    "^@common/(.*)$": "<rootDir>/../src/common/$1",
+    "^@common$": "<rootDir>/../src/common",
+    "^@customer/(.*)$": "<rootDir>/../src/contexts/customer/$1",
+    "^@customer$": "<rootDir>/../src/contexts/customer"
+  },
+  "setupFilesAfterEnv": ["<rootDir>/setup-tests.ts"]
 }
